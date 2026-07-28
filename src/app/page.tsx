@@ -1,4 +1,5 @@
 import AccentPicker from '@/components/AccentPicker';
+import FeatureSection from '@/components/FeatureSection';
 import Footer from '@/components/Footer';
 import Hero from '@/components/Hero';
 import IconShowcase from '@/components/IconShowcase';
@@ -15,6 +16,19 @@ export default function Home() {
       <section className="px-0 pb-24">
         <Reveal>
           <ThemePreviewer />
+        </Reveal>
+      </section>
+
+      <section className="px-0 pb-24">
+        <Reveal>
+          <SectionHeader
+            eyebrow="Features & Capabilities"
+            title="Engineered for performance & focus."
+            description="Designed from the ground up to reduce visual noise, optimize contrast ratios, and give you complete aesthetic control over your IDE."
+          />
+        </Reveal>
+        <Reveal delay={0.1}>
+          <FeatureSection />
         </Reveal>
       </section>
 
