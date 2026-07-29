@@ -2,194 +2,271 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Download, Sparkles, Star, ShieldCheck, HeartHandshake, TrendingUp, CheckCircle2 } from 'lucide-react';
+import { Download, Star, ShieldCheck, HeartHandshake, CheckCircle2, Pin, Bookmark, ArrowRight, Feather } from 'lucide-react';
 
-const stats = [
+const statsNotes = [
   {
-    id: 'downloads',
+    id: 'stat1',
     label: 'Marketplace Downloads',
     display: '15,000+',
     subtext: 'Active VS Code installations',
-    trend: '+24% this week',
+    color: '#10B981',
+    bg: 'bg-[#06291E] border-emerald-500/40 text-emerald-300',
+    rotation: '-rotate-2',
     icon: Download,
-    accentGradient: 'from-emerald-400 to-teal-500',
-    glowColor: 'rgba(16, 185, 129, 0.15)',
-    borderColor: 'group-hover:border-emerald-500/50',
-    badgeBg: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
   },
   {
-    id: 'rating',
+    id: 'stat2',
     label: 'Marketplace Rating',
     display: '4.9★',
     subtext: 'Out of 5 stars (180+ reviews)',
-    trend: 'Top 1% theme category',
+    color: '#F59E0B',
+    bg: 'bg-[#291B06] border-amber-500/40 text-amber-300',
+    rotation: 'rotate-3',
     icon: Star,
-    accentGradient: 'from-amber-400 to-orange-500',
-    glowColor: 'rgba(245, 158, 11, 0.15)',
-    borderColor: 'group-hover:border-amber-500/50',
-    badgeBg: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
   },
   {
-    id: 'contrast',
+    id: 'stat3',
     label: 'WCAG AAA Compliant',
     display: '100%',
     subtext: '7:1 contrast ratio guaranteed',
-    trend: 'Zero eye-strain verified',
+    color: '#06B6D4',
+    bg: 'bg-[#062429] border-cyan-500/40 text-cyan-300',
+    rotation: '-rotate-1',
     icon: ShieldCheck,
-    accentGradient: 'from-cyan-400 to-blue-500',
-    glowColor: 'rgba(6, 182, 212, 0.15)',
-    borderColor: 'group-hover:border-cyan-500/50',
-    badgeBg: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20',
   },
   {
-    id: 'satisfaction',
+    id: 'stat4',
     label: 'Developer Approval',
     display: '99.4%',
     subtext: 'Based on post-install surveys',
-    trend: 'Recommended by staff devs',
+    color: '#A855F7',
+    bg: 'bg-[#1D0629] border-purple-500/40 text-purple-300',
+    rotation: 'rotate-2',
     icon: HeartHandshake,
-    accentGradient: 'from-purple-400 to-rose-500',
-    glowColor: 'rgba(168, 85, 247, 0.15)',
-    borderColor: 'group-hover:border-purple-500/50',
-    badgeBg: 'bg-purple-500/10 text-purple-400 border-purple-500/20',
   },
 ];
 
-const testimonials = [
+const notepadPages = [
   {
-    quote:
-      "Prestige Dark is the first VS Code theme that actually completely eliminated my eye strain during 12-hour coding sprints. The contrast ratio on semantic tokens is perfection.",
-    author: "Elena Rostova",
-    role: "Senior Staff Engineer @ Vercel",
-    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
-    variant: "Prestige OLED",
+    id: 1,
+    title: 'Developer Field Note #01',
+    author: 'Elena Rostova',
+    role: 'Senior Staff Engineer @ Vercel',
+    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
+    preset: 'Prestige OLED',
+    noteBg: 'bg-[#0A1612] border-emerald-500/50',
+    tapeBg: 'bg-[#10B981] text-black',
+    accentColor: '#10B981',
+    stampText: 'VERIFIED BY VERCEL ENG',
+    stampBorder: 'border-emerald-400 text-emerald-400 bg-[#10B981]/15',
+    noteRotate: '-rotate-1',
+    content:
+      'Prestige Dark is the first VS Code theme that actually completely eliminated my eye strain during 12-hour coding sprints. The contrast ratio on semantic tokens is perfection.',
   },
   {
-    quote:
-      "The custom status bar swatches and file icon pairings bring an insane level of polish to my workspace. I can't write code without it anymore.",
-    author: "Marcus Chen",
-    role: "Core Contributor @ React",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
-    variant: "Midnight Slate",
+    id: 2,
+    title: 'Developer Field Note #02',
+    author: 'Marcus Chen',
+    role: 'Core Contributor @ React',
+    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
+    preset: 'Midnight Slate',
+    noteBg: 'bg-[#08151A] border-cyan-500/50',
+    tapeBg: 'bg-[#06B6D4] text-black',
+    accentColor: '#06B6D4',
+    stampText: 'REACT CORE APPROVED',
+    stampBorder: 'border-cyan-400 text-cyan-400 bg-[#06B6D4]/15',
+    noteRotate: 'rotate-2',
+    content:
+      'The custom status bar swatches and file icon pairings bring an insane level of polish to my workspace. I can\'t write code without it anymore.',
   },
   {
-    quote:
-      "28 precision dark variants mean I can switch themes based on ambient room light. The attention to typography and subtle token dimming is unmatched.",
-    author: "Sarah Jenkins",
-    role: "Lead UI Architect @ Stripe",
-    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80",
-    variant: "Obsidian Charcoal",
+    id: 3,
+    title: 'Developer Field Note #03',
+    author: 'Sarah Jenkins',
+    role: 'Lead UI Architect @ Stripe',
+    avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80',
+    preset: 'Obsidian Charcoal',
+    noteBg: 'bg-[#140A1A] border-purple-500/50',
+    tapeBg: 'bg-[#A855F7] text-black',
+    accentColor: '#A855F7',
+    stampText: 'STRIPE UI REVIEWED',
+    stampBorder: 'border-purple-400 text-purple-400 bg-[#A855F7]/15',
+    noteRotate: '-rotate-2',
+    content:
+      '28 precision dark variants mean I can switch themes based on ambient room light. The attention to typography and subtle token dimming is unmatched.',
   },
 ];
 
 export default function SocialProofSection() {
-  const [activeTestimonial, setActiveTestimonial] = useState(0);
+  const [currentPage, setCurrentPage] = useState(0);
+
+  const flipNotepad = () => {
+    setCurrentPage((prev) => (prev === notepadPages.length - 1 ? 0 : prev + 1));
+  };
+
+  const page = notepadPages[currentPage];
 
   return (
     <div className="mx-auto max-w-6xl px-6">
-      {/* High-Impact Modern Stats HUD Dashboard */}
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 mb-16">
-        {stats.map((stat) => (
+      
+      {/* SECTION 1: Solid Dark Pin-Board Sticky Notes */}
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 mb-20">
+        {statsNotes.map((note) => (
           <div
-            key={stat.id}
-            className={`group relative flex flex-col justify-between rounded-3xl border border-white/10 bg-[#0B0C10]/90 p-7 backdrop-blur-2xl transition-all duration-500 hover:-translate-y-1.5 ${stat.borderColor} shadow-2xl overflow-hidden`}
+            key={note.id}
+            className={`relative p-6 rounded-2xl border shadow-2xl transition-all duration-300 hover:scale-105 hover:z-20 ${note.bg} ${note.rotation}`}
           >
-            {/* Top Glowing Mesh Background */}
-            <div
-              className="absolute -top-16 -right-16 h-44 w-44 rounded-full blur-3xl pointer-events-none transition-opacity duration-500 opacity-40 group-hover:opacity-100"
-              style={{ background: stat.glowColor }}
-            />
+            {/* Push Pin */}
+            <div className="absolute -top-3 left-1/2 -translate-x-1/2 text-white/70 drop-shadow-md">
+              <Pin size={20} className="fill-current" />
+            </div>
 
-            {/* Header / Icon & Badge */}
-            <div className="relative z-10 flex items-center justify-between mb-6">
-              <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-md shadow-inner text-white transition-transform group-hover:scale-110">
-                  <stat.icon size={20} />
-                </div>
-              </div>
-              <span className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10.5px] font-mono font-medium ${stat.badgeBg}`}>
-                <TrendingUp size={10} />
-                {stat.trend}
+            <div className="flex items-center justify-between mb-4">
+              <span className="font-mono text-[10px] uppercase tracking-wider font-bold opacity-80">
+                {note.label}
               </span>
+              <note.icon size={18} />
             </div>
 
-            {/* Counter Big Display */}
-            <div className="relative z-10 mb-4">
-              <div className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl font-extrabold tracking-tight text-white mb-1">
-                <span className={`bg-clip-text text-transparent bg-gradient-to-r ${stat.accentGradient}`}>
-                  {stat.display}
-                </span>
-              </div>
-              <h3 className="text-sm font-semibold text-white/90">{stat.label}</h3>
+            <div className="font-[family-name:var(--font-display)] text-4xl font-black mb-2">
+              {note.display}
             </div>
 
-            {/* Footer Subtext */}
-            <div className="relative z-10 pt-4 border-t border-white/5 flex items-center gap-1.5 text-xs text-white/45">
-              <CheckCircle2 size={12} className="text-white/30 shrink-0" />
-              {stat.subtext}
+            <div className="font-mono text-xs font-medium opacity-85 flex items-center gap-1.5">
+              <CheckCircle2 size={12} />
+              {note.subtext}
             </div>
           </div>
         ))}
       </div>
 
-      {/* Testimonials Showcase Card */}
-      <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0B0C0E]/90 p-8 sm:p-12 backdrop-blur-2xl shadow-2xl">
-        <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none">
-          <Sparkles size={160} className="text-white" />
+      {/* SECTION 2: Solid Dark Engineering Field Journal Pad */}
+      <div className="relative mx-auto max-w-4xl">
+        
+        {/* Top Metallic Spiral Binder Rings */}
+        <div className="relative z-30 flex justify-center gap-3 -mb-4">
+          {[...Array(12)].map((_, i) => (
+            <div
+              key={i}
+              className="h-8 w-3 rounded-full bg-gradient-to-r from-zinc-700 via-zinc-400 to-zinc-800 border border-black/80 shadow-lg"
+            />
+          ))}
         </div>
 
-        <div className="relative z-10 mx-auto max-w-3xl text-center">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3.5 py-1 text-xs text-amber-300">
-            <Star size={12} className="fill-amber-400 text-amber-400" />
-            Loved by Developers Worldwide
-          </div>
-
-          <AnimatePresence mode="wait">
-            <motion.blockquote
-              key={activeTestimonial}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.25 }}
-              className="text-lg sm:text-2xl font-medium leading-relaxed text-white/90 font-[family-name:var(--font-display)] mb-8"
-            >
-              “{testimonials[activeTestimonial].quote}”
-            </motion.blockquote>
-          </AnimatePresence>
-
-          <div className="flex flex-col items-center justify-center gap-3">
+        {/* Outer Dark Solid Leather Notepad Case */}
+        <div className="relative rounded-3xl border border-white/20 bg-[#0B0C10] p-6 sm:p-12 shadow-[0_30px_100px_-20px_rgba(0,0,0,1)] overflow-hidden">
+          
+          {/* Page Tabs Header */}
+          <div className="flex items-center justify-between border-b border-white/10 pb-6 mb-8 relative z-10">
             <div className="flex items-center gap-3">
-              <img
-                src={testimonials[activeTestimonial].avatar}
-                alt={testimonials[activeTestimonial].author}
-                className="h-12 w-12 rounded-full border-2 border-white/20 object-cover shadow-md"
-              />
-              <div className="text-left">
-                <h4 className="text-sm font-semibold text-white">{testimonials[activeTestimonial].author}</h4>
-                <p className="text-xs text-white/50">{testimonials[activeTestimonial].role}</p>
-              </div>
+              <Bookmark size={18} className="text-[#80CBC4]" />
+              <span className="font-mono text-xs text-white uppercase tracking-widest font-extrabold">
+                ENGINEER FIELD LOGS
+              </span>
             </div>
 
-            <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] font-mono text-white/60">
-              Preset: {testimonials[activeTestimonial].variant}
-            </span>
+            {/* Tab Selectors */}
+            <div className="flex items-center gap-2">
+              {notepadPages.map((p, idx) => (
+                <button
+                  key={p.id}
+                  onClick={() => setCurrentPage(idx)}
+                  className={`rounded-full px-3.5 py-1 font-mono text-[11px] font-bold border transition-all ${
+                    currentPage === idx
+                      ? 'border-[#80CBC4] bg-[#80CBC4] text-black shadow-lg'
+                      : 'border-white/15 bg-white/[0.05] text-white/50 hover:text-white'
+                  }`}
+                >
+                  Log #{p.id}
+                </button>
+              ))}
+            </div>
           </div>
 
-          {/* Testimonial Selectors */}
-          <div className="mt-8 flex justify-center gap-2">
-            {testimonials.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => setActiveTestimonial(index)}
-                className={`h-2 rounded-full transition-all duration-300 ${
-                  activeTestimonial === index ? 'w-8 bg-white' : 'w-2 bg-white/20 hover:bg-white/40'
-                }`}
-                aria-label={`Go to slide ${index + 1}`}
-              />
-            ))}
+          {/* Flip Card Content */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={page.id}
+              initial={{ rotateX: -60, opacity: 0, scale: 0.95 }}
+              animate={{ rotateX: 0, opacity: 1, scale: 1 }}
+              exit={{ rotateX: 60, opacity: 0, scale: 0.95 }}
+              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              className="relative z-10 space-y-6"
+            >
+              {/* Solid Rich Dark Note Sheet attached with High-Contrast Tape */}
+              <div
+                className={`relative p-8 sm:p-10 rounded-2xl border shadow-2xl transition-transform duration-300 hover:rotate-0 ${page.noteBg} ${page.noteRotate}`}
+              >
+                {/* High Contrast Washi Tape Strip */}
+                <div
+                  className={`absolute -top-3.5 left-1/2 -translate-x-1/2 px-6 py-1 rounded-md font-mono text-[11px] tracking-wider font-extrabold shadow-lg ${page.tapeBg}`}
+                >
+                  {page.title}
+                </div>
+
+                {/* Hand-Stamped Solid Approval Badge */}
+                <div
+                  className={`absolute top-6 right-6 border-2 border-dashed px-3 py-1 rounded-lg font-mono text-[10px] font-extrabold tracking-widest rotate-6 shadow-md ${page.stampBorder}`}
+                >
+                  {page.stampText}
+                </div>
+
+                <div className="flex items-start gap-4 mb-6 pt-2">
+                  <Feather size={24} className="text-white/40 shrink-0 mt-1" />
+                  <p className="font-[family-name:var(--font-display)] text-xl sm:text-2xl font-bold leading-relaxed text-white">
+                    “{page.content}”
+                  </p>
+                </div>
+
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/10 pt-6">
+                  <div className="flex items-center gap-4">
+                    <img
+                      src={page.avatar}
+                      alt={page.author}
+                      className="h-12 w-12 rounded-full border-2 border-white/30 object-cover shadow-xl"
+                    />
+                    <div>
+                      <h4 className="text-sm font-bold text-white flex items-center gap-2">
+                        {page.author}
+                      </h4>
+                      <p className="text-xs text-white/60 font-medium">{page.role}</p>
+                    </div>
+                  </div>
+
+                  <span
+                    className="rounded-full border px-3.5 py-1 font-mono text-xs font-bold self-start sm:self-auto"
+                    style={{
+                      borderColor: page.accentColor,
+                      backgroundColor: `${page.accentColor}25`,
+                      color: '#FFFFFF',
+                    }}
+                  >
+                    Preset: {page.preset}
+                  </span>
+                </div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+
+          {/* Flip Action Bar */}
+          <div className="relative z-10 flex items-center justify-between pt-8 border-t border-white/10 mt-8">
+            <span className="font-mono text-xs text-white/50 font-medium hidden sm:inline-block">
+              Click &quot;Flip Log&quot; or select tabs above to browse field entries
+            </span>
+
+            <button
+              onClick={flipNotepad}
+              className="ml-auto flex items-center gap-2 rounded-full bg-white px-6 py-2.5 text-xs font-black text-black shadow-2xl transition-all hover:scale-105"
+            >
+              Flip Log <ArrowRight size={14} />
+            </button>
           </div>
+
         </div>
+
       </div>
+
     </div>
   );
 }
