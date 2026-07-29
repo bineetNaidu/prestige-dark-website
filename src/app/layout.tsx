@@ -13,6 +13,10 @@ export const metadata: Metadata = {
   title: 'Prestige Dark — A VS Code theme for high-focus coding',
   description:
     '28 dark color variants, matching file icon sets, and status bar accent tools engineered for high-focus coding.',
+  icons: {
+    icon: '/logo.png',
+    apple: '/logo.png',
+  },
 };
 
 export default function RootLayout({
