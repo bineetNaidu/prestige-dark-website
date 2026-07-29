@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Download } from "lucide-react";
 import { useRef, useState } from "react";
+import KineticShaderCanvas from "./KineticShaderCanvas";
 
 function GithubMark({ size = 16 }: { size?: number }) {
   return (
@@ -74,6 +75,11 @@ function MagneticButton({
 export default function Hero() {
   return (
     <section className="relative overflow-hidden px-6 pt-28 pb-10 sm:px-10 sm:pt-36">
+      {/* WebGL Kinetic Fluid Shader Canvas Background */}
+      <div className="pointer-events-none absolute inset-0 -z-10 opacity-70">
+        <KineticShaderCanvas colorScheme="purple" />
+      </div>
+
       {/* mesh gradient glows */}
       <div className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute left-[8%] top-[4%] h-72 w-72 rounded-full bg-emerald-500/20 blur-[110px]" />
