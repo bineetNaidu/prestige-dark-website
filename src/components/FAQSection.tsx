@@ -45,12 +45,8 @@ export default function FAQSection() {
         {faqs.map((faq, index) => {
           const isOpen = openIndex === index;
           return (
-            <motion.div
+            <div
               key={index}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: index * 0.08 }}
               className="overflow-hidden rounded-2xl border border-white/10 bg-[#0B0C0E]/80 backdrop-blur-xl transition-all duration-300 hover:border-white/20"
             >
               <button
@@ -63,7 +59,7 @@ export default function FAQSection() {
                 </span>
                 <motion.span
                   animate={{ rotate: isOpen ? 180 : 0 }}
-                  transition={{ duration: 0.3, ease: 'easeInOut' }}
+                  transition={{ duration: 0.2 }}
                   className="rounded-full border border-white/10 bg-white/[0.04] p-1.5 text-white/60 shrink-0"
                 >
                   <ChevronDown size={16} />
@@ -76,7 +72,7 @@ export default function FAQSection() {
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3, ease: 'easeInOut' }}
+                    transition={{ duration: 0.25, ease: 'easeInOut' }}
                   >
                     <div className="border-t border-white/5 px-6 pb-6 pt-2 text-sm leading-relaxed text-white/60">
                       {faq.answer}
@@ -84,7 +80,7 @@ export default function FAQSection() {
                   </motion.div>
                 )}
               </AnimatePresence>
-            </motion.div>
+            </div>
           );
         })}
       </div>

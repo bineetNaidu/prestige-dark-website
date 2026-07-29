@@ -1,15 +1,14 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-import { Download, Sparkles, Star, ShieldCheck, HeartHandshake, TrendingUp, Users, CheckCircle2 } from 'lucide-react';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Download, Sparkles, Star, ShieldCheck, HeartHandshake, TrendingUp, CheckCircle2 } from 'lucide-react';
 
 const stats = [
   {
     id: 'downloads',
     label: 'Marketplace Downloads',
-    value: 15000,
-    suffix: '+',
+    display: '15,000+',
     subtext: 'Active VS Code installations',
     trend: '+24% this week',
     icon: Download,
@@ -21,9 +20,7 @@ const stats = [
   {
     id: 'rating',
     label: 'Marketplace Rating',
-    value: 4.9,
-    suffix: '★',
-    isDecimal: true,
+    display: '4.9★',
     subtext: 'Out of 5 stars (180+ reviews)',
     trend: 'Top 1% theme category',
     icon: Star,
@@ -35,8 +32,7 @@ const stats = [
   {
     id: 'contrast',
     label: 'WCAG AAA Compliant',
-    value: 100,
-    suffix: '%',
+    display: '100%',
     subtext: '7:1 contrast ratio guaranteed',
     trend: 'Zero eye-strain verified',
     icon: ShieldCheck,
@@ -48,9 +44,7 @@ const stats = [
   {
     id: 'satisfaction',
     label: 'Developer Approval',
-    value: 99.4,
-    suffix: '%',
-    isDecimal: true,
+    display: '99.4%',
     subtext: 'Based on post-install surveys',
     trend: 'Recommended by staff devs',
     icon: HeartHandshake,
@@ -88,37 +82,6 @@ const testimonials = [
   },
 ];
 
-function AnimatedCounter({ value, suffix, isDecimal }: { value: number; suffix: string; isDecimal?: boolean }) {
-  const [displayValue, setDisplayValue] = useState(0);
-
-  useEffect(() => {
-    let start = 0;
-    const duration = 1800;
-    const steps = 50;
-    const increment = value / steps;
-    const stepTime = duration / steps;
-
-    const timer = setInterval(() => {
-      start += increment;
-      if (start >= value) {
-        setDisplayValue(value);
-        clearInterval(timer);
-      } else {
-        setDisplayValue(start);
-      }
-    }, stepTime);
-
-    return () => clearInterval(timer);
-  }, [value]);
-
-  return (
-    <span>
-      {isDecimal ? displayValue.toFixed(1) : Math.floor(displayValue).toLocaleString()}
-      {suffix}
-    </span>
-  );
-}
-
 export default function SocialProofSection() {
   const [activeTestimonial, setActiveTestimonial] = useState(0);
 
@@ -126,13 +89,9 @@ export default function SocialProofSection() {
     <div className="mx-auto max-w-6xl px-6">
       {/* High-Impact Modern Stats HUD Dashboard */}
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 mb-16">
-        {stats.map((stat, i) => (
-          <motion.div
+        {stats.map((stat) => (
+          <div
             key={stat.id}
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: i * 0.1 }}
             className={`group relative flex flex-col justify-between rounded-3xl border border-white/10 bg-[#0B0C10]/90 p-7 backdrop-blur-2xl transition-all duration-500 hover:-translate-y-1.5 ${stat.borderColor} shadow-2xl overflow-hidden`}
           >
             {/* Top Glowing Mesh Background */}
@@ -158,7 +117,7 @@ export default function SocialProofSection() {
             <div className="relative z-10 mb-4">
               <div className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl font-extrabold tracking-tight text-white mb-1">
                 <span className={`bg-clip-text text-transparent bg-gradient-to-r ${stat.accentGradient}`}>
-                  <AnimatedCounter value={stat.value} suffix={stat.suffix} isDecimal={stat.isDecimal} />
+                  {stat.display}
                 </span>
               </div>
               <h3 className="text-sm font-semibold text-white/90">{stat.label}</h3>
@@ -169,18 +128,12 @@ export default function SocialProofSection() {
               <CheckCircle2 size={12} className="text-white/30 shrink-0" />
               {stat.subtext}
             </div>
-          </motion.div>
+          </div>
         ))}
       </div>
 
       {/* Testimonials Showcase Card */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0B0C0E]/90 p-8 sm:p-12 backdrop-blur-2xl shadow-2xl"
-      >
+      <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0B0C0E]/90 p-8 sm:p-12 backdrop-blur-2xl shadow-2xl">
         <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none">
           <Sparkles size={160} className="text-white" />
         </div>
@@ -191,16 +144,18 @@ export default function SocialProofSection() {
             Loved by Developers Worldwide
           </div>
 
-          <motion.blockquote
-            key={activeTestimonial}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.4 }}
-            className="text-lg sm:text-2xl font-medium leading-relaxed text-white/90 font-[family-name:var(--font-display)] mb-8"
-          >
-            “{testimonials[activeTestimonial].quote}”
-          </motion.blockquote>
+          <AnimatePresence mode="wait">
+            <motion.blockquote
+              key={activeTestimonial}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.25 }}
+              className="text-lg sm:text-2xl font-medium leading-relaxed text-white/90 font-[family-name:var(--font-display)] mb-8"
+            >
+              “{testimonials[activeTestimonial].quote}”
+            </motion.blockquote>
+          </AnimatePresence>
 
           <div className="flex flex-col items-center justify-center gap-3">
             <div className="flex items-center gap-3">
@@ -234,7 +189,7 @@ export default function SocialProofSection() {
             ))}
           </div>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 }

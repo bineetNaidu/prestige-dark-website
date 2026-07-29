@@ -38,16 +38,12 @@ export default function Home() {
       </section>
 
       <section id="social-proof" className="px-0 pb-28 scroll-mt-28">
-        <Reveal>
-          <SectionHeader
-            eyebrow="Social Proof & Metrics"
-            title="Trusted by engineers at scale."
-            description="Built for developers who spend hours in their editor and demand pristine visual ergonomics."
-          />
-        </Reveal>
-        <Reveal delay={0.1}>
-          <SocialProofSection />
-        </Reveal>
+        <SectionHeader
+          eyebrow="Social Proof & Metrics"
+          title="Trusted by engineers at scale."
+          description="Built for developers who spend hours in their editor and demand pristine visual ergonomics."
+        />
+        <SocialProofSection />
       </section>
 
       <section id="install" className="px-0 pb-28 scroll-mt-28">
@@ -60,16 +56,12 @@ export default function Home() {
       </section>
 
       <section id="faq" className="px-0 pb-28 scroll-mt-28">
-        <Reveal>
-          <SectionHeader
-            eyebrow="Frequently Asked Questions"
-            title="Everything you need to know."
-            description="Got questions about installation, font pairings, or token customizations? We've got answers."
-          />
-        </Reveal>
-        <Reveal delay={0.1}>
-          <FAQSection />
-        </Reveal>
+        <SectionHeader
+          eyebrow="Frequently Asked Questions"
+          title="Everything you need to know."
+          description="Got questions about installation, font pairings, or token customizations? We've got answers."
+        />
+        <FAQSection />
       </section>
 
       <Footer />
