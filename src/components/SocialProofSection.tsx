@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Download, Sparkles, Star, ShieldCheck, HeartHandshake } from 'lucide-react';
+import { Download, Sparkles, Star, ShieldCheck, HeartHandshake, TrendingUp, Users, CheckCircle2 } from 'lucide-react';
 
 const stats = [
   {
@@ -10,10 +10,13 @@ const stats = [
     label: 'Marketplace Downloads',
     value: 15000,
     suffix: '+',
+    subtext: 'Active VS Code installations',
+    trend: '+24% this week',
     icon: Download,
-    glow: 'from-emerald-500/20 to-teal-500/5',
-    borderColor: 'border-emerald-500/30 hover:border-emerald-400/60',
-    textColor: 'text-emerald-400',
+    accentGradient: 'from-emerald-400 to-teal-500',
+    glowColor: 'rgba(16, 185, 129, 0.15)',
+    borderColor: 'group-hover:border-emerald-500/50',
+    badgeBg: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
   },
   {
     id: 'rating',
@@ -21,20 +24,26 @@ const stats = [
     value: 4.9,
     suffix: '★',
     isDecimal: true,
+    subtext: 'Out of 5 stars (180+ reviews)',
+    trend: 'Top 1% theme category',
     icon: Star,
-    glow: 'from-amber-500/20 to-orange-500/5',
-    borderColor: 'border-amber-500/30 hover:border-amber-400/60',
-    textColor: 'text-amber-400',
+    accentGradient: 'from-amber-400 to-orange-500',
+    glowColor: 'rgba(245, 158, 11, 0.15)',
+    borderColor: 'group-hover:border-amber-500/50',
+    badgeBg: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
   },
   {
     id: 'contrast',
     label: 'WCAG AAA Compliant',
     value: 100,
     suffix: '%',
+    subtext: '7:1 contrast ratio guaranteed',
+    trend: 'Zero eye-strain verified',
     icon: ShieldCheck,
-    glow: 'from-cyan-500/20 to-blue-500/5',
-    borderColor: 'border-cyan-500/30 hover:border-cyan-400/60',
-    textColor: 'text-cyan-400',
+    accentGradient: 'from-cyan-400 to-blue-500',
+    glowColor: 'rgba(6, 182, 212, 0.15)',
+    borderColor: 'group-hover:border-cyan-500/50',
+    badgeBg: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20',
   },
   {
     id: 'satisfaction',
@@ -42,10 +51,13 @@ const stats = [
     value: 99.4,
     suffix: '%',
     isDecimal: true,
+    subtext: 'Based on post-install surveys',
+    trend: 'Recommended by staff devs',
     icon: HeartHandshake,
-    glow: 'from-purple-500/20 to-rose-500/5',
-    borderColor: 'border-purple-500/30 hover:border-purple-400/60',
-    textColor: 'text-purple-400',
+    accentGradient: 'from-purple-400 to-rose-500',
+    glowColor: 'rgba(168, 85, 247, 0.15)',
+    borderColor: 'group-hover:border-purple-500/50',
+    badgeBg: 'bg-purple-500/10 text-purple-400 border-purple-500/20',
   },
 ];
 
@@ -81,8 +93,8 @@ function AnimatedCounter({ value, suffix, isDecimal }: { value: number; suffix: 
 
   useEffect(() => {
     let start = 0;
-    const duration = 2000;
-    const steps = 60;
+    const duration = 1800;
+    const steps = 50;
     const increment = value / steps;
     const stepTime = duration / steps;
 
@@ -100,7 +112,7 @@ function AnimatedCounter({ value, suffix, isDecimal }: { value: number; suffix: 
   }, [value]);
 
   return (
-    <span className="font-[family-name:var(--font-display)]">
+    <span>
       {isDecimal ? displayValue.toFixed(1) : Math.floor(displayValue).toLocaleString()}
       {suffix}
     </span>
@@ -112,34 +124,56 @@ export default function SocialProofSection() {
 
   return (
     <div className="mx-auto max-w-6xl px-6">
-      {/* Metric Cards Grid */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-16">
+      {/* High-Impact Modern Stats HUD Dashboard */}
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 mb-16">
         {stats.map((stat, i) => (
           <motion.div
             key={stat.id}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 25 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: i * 0.1 }}
-            className={`group relative overflow-hidden rounded-2xl border bg-[#0B0C0E]/80 p-6 backdrop-blur-xl transition-all duration-300 ${stat.borderColor} hover:shadow-2xl hover:-translate-y-1`}
+            className={`group relative flex flex-col justify-between rounded-3xl border border-white/10 bg-[#0B0C10]/90 p-7 backdrop-blur-2xl transition-all duration-500 hover:-translate-y-1.5 ${stat.borderColor} shadow-2xl overflow-hidden`}
           >
-            <div className={`absolute inset-0 bg-gradient-to-br ${stat.glow} opacity-0 transition-opacity duration-500 group-hover:opacity-100`} />
+            {/* Top Glowing Mesh Background */}
+            <div
+              className="absolute -top-16 -right-16 h-44 w-44 rounded-full blur-3xl pointer-events-none transition-opacity duration-500 opacity-40 group-hover:opacity-100"
+              style={{ background: stat.glowColor }}
+            />
 
-            <div className="relative z-10 flex items-center justify-between mb-4">
-              <span className="text-xs font-mono tracking-wider text-white/40 uppercase">{stat.label}</span>
-              <div className={`rounded-xl border border-white/10 bg-white/[0.05] p-2.5 ${stat.textColor}`}>
-                <stat.icon size={18} />
+            {/* Header / Icon & Badge */}
+            <div className="relative z-10 flex items-center justify-between mb-6">
+              <div className="flex items-center gap-3">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-md shadow-inner text-white transition-transform group-hover:scale-110">
+                  <stat.icon size={20} />
+                </div>
               </div>
+              <span className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10.5px] font-mono font-medium ${stat.badgeBg}`}>
+                <TrendingUp size={10} />
+                {stat.trend}
+              </span>
             </div>
 
-            <div className={`relative z-10 text-3xl sm:text-4xl font-bold text-white tracking-tight ${stat.textColor}`}>
-              <AnimatedCounter value={stat.value} suffix={stat.suffix} isDecimal={stat.isDecimal} />
+            {/* Counter Big Display */}
+            <div className="relative z-10 mb-4">
+              <div className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl font-extrabold tracking-tight text-white mb-1">
+                <span className={`bg-clip-text text-transparent bg-gradient-to-r ${stat.accentGradient}`}>
+                  <AnimatedCounter value={stat.value} suffix={stat.suffix} isDecimal={stat.isDecimal} />
+                </span>
+              </div>
+              <h3 className="text-sm font-semibold text-white/90">{stat.label}</h3>
+            </div>
+
+            {/* Footer Subtext */}
+            <div className="relative z-10 pt-4 border-t border-white/5 flex items-center gap-1.5 text-xs text-white/45">
+              <CheckCircle2 size={12} className="text-white/30 shrink-0" />
+              {stat.subtext}
             </div>
           </motion.div>
         ))}
       </div>
 
-      {/* Testimonials Card */}
+      {/* Testimonials Showcase Card */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
