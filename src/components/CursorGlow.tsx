@@ -1,54 +1,40 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useRef } from 'react';
 
 export default function CursorGlow() {
-  const [position, setPosition] = useState({ x: -100, y: -100 });
-  const [isVisible, setIsVisible] = useState(false);
+  const glowRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    let animationFrameId: number;
+
     const handleMouseMove = (e: MouseEvent) => {
-      setPosition({ x: e.clientX, y: e.clientY });
-      if (!isVisible) setIsVisible(true);
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
+
+      animationFrameId = requestAnimationFrame(() => {
+        if (glowRef.current) {
+          glowRef.current.style.transform = `translate3d(${e.clientX - 200}px, ${e.clientY - 200}px, 0)`;
+        }
+      });
     };
 
-    const handleMouseLeave = () => {
-      setIsVisible(false);
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-    document.addEventListener('mouseleave', handleMouseLeave);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
-      document.removeEventListener('mouseleave', handleMouseLeave);
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
     };
-  }, [isVisible]);
-
-  if (!isVisible) return null;
+  }, []);
 
   return (
-    <motion.div
-      className="pointer-events-none fixed inset-0 z-30 transition-opacity duration-300"
-      animate={{
-        x: position.x - 200,
-        y: position.y - 200,
+    <div
+      ref={glowRef}
+      className="pointer-events-none fixed top-0 left-0 z-30 h-[400px] w-[400px] rounded-full opacity-20 blur-3xl pointer-events-none will-change-transform"
+      style={{
+        background:
+          'radial-gradient(circle, rgba(128, 203, 196, 0.4) 0%, rgba(168, 85, 247, 0.15) 45%, transparent 70%)',
+        transform: 'translate3d(-400px, -400px, 0)',
       }}
-      transition={{
-        type: 'spring',
-        damping: 30,
-        stiffness: 250,
-        mass: 0.1,
-      }}
-    >
-      <div
-        className="h-[400px] w-[400px] rounded-full opacity-25 blur-3xl pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(128, 203, 196, 0.4) 0%, rgba(168, 85, 247, 0.15) 45%, transparent 70%)',
-        }}
-      />
-    </motion.div>
+    />
   );
 }
