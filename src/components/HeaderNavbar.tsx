@@ -42,13 +42,19 @@ export default function HeaderNavbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 flex justify-center px-4 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-40 flex justify-center px-4 transition-all duration-500 ${
         scrolled ? 'pt-3' : 'pt-5'
       }`}
     >
-      {/* iOS Liquid Glass Container */}
-      <nav className="relative flex items-center gap-2 sm:gap-3 rounded-full border border-white/20 bg-white/[0.06] p-1.5 backdrop-blur-3xl saturate-200 shadow-[0_8px_32px_0_rgba(0,0,0,0.37),inset_0_1px_1px_0_rgba(255,255,255,0.35),inset_0_-1px_1px_0_rgba(255,255,255,0.1)] transition-all duration-300 hover:border-white/30">
-        
+      {/* Scroll-Driven Magnetic Liquid Glass Container */}
+      <motion.nav
+        animate={{
+          scale: scrolled ? 0.96 : 1,
+          y: scrolled ? 2 : 0,
+        }}
+        transition={{ type: 'spring', stiffness: 350, damping: 25 }}
+        className="relative flex items-center gap-2 sm:gap-3 rounded-full border border-white/20 bg-white/[0.06] p-1.5 backdrop-blur-3xl saturate-200 shadow-[0_8px_32px_0_rgba(0,0,0,0.37),inset_0_1px_1px_0_rgba(255,255,255,0.35),inset_0_-1px_1px_0_rgba(255,255,255,0.1)] transition-colors duration-300 hover:border-white/30"
+      >
         {/* Specular Inner Glint Light Stream */}
         <div className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-tr from-white/20 via-transparent to-white/5 opacity-80" />
 
@@ -100,7 +106,7 @@ export default function HeaderNavbar() {
         >
           Get Theme
         </a>
-      </nav>
+      </motion.nav>
     </header>
   );
 }

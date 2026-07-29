@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   ChevronDown,
   ChevronRight,
@@ -211,9 +211,20 @@ export default function ThemePreviewer() {
 
           {/* Code Editor */}
           <div
-            className="flex-1 overflow-hidden"
+            className="flex-1 overflow-hidden relative"
             style={{ backgroundColor: bg, transition: "background-color 0.4s" }}
           >
+            {/* Interactive Code Line Shimmer Wave on Variant Key Switch */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={variantKey}
+                initial={{ x: "-100%", opacity: 0.6 }}
+                animate={{ x: "200%", opacity: 0 }}
+                transition={{ duration: 0.8, ease: "easeInOut" }}
+                className="pointer-events-none absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white/15 to-transparent z-20"
+              />
+            </AnimatePresence>
+
             {/* Tab */}
             <div
               className="flex border-b border-white/10"

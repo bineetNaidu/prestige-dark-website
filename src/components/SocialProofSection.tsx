@@ -12,7 +12,7 @@ const statsNotes = [
     subtext: 'Active VS Code installations',
     color: '#10B981',
     bg: 'bg-[#06291E] border-emerald-500/40 text-emerald-300',
-    rotation: '-rotate-2',
+    rotation: -2,
     icon: Download,
   },
   {
@@ -22,7 +22,7 @@ const statsNotes = [
     subtext: 'Out of 5 stars (180+ reviews)',
     color: '#F59E0B',
     bg: 'bg-[#291B06] border-amber-500/40 text-amber-300',
-    rotation: 'rotate-3',
+    rotation: 3,
     icon: Star,
   },
   {
@@ -32,7 +32,7 @@ const statsNotes = [
     subtext: '7:1 contrast ratio guaranteed',
     color: '#06B6D4',
     bg: 'bg-[#062429] border-cyan-500/40 text-cyan-300',
-    rotation: '-rotate-1',
+    rotation: -1,
     icon: ShieldCheck,
   },
   {
@@ -42,7 +42,7 @@ const statsNotes = [
     subtext: 'Based on post-install surveys',
     color: '#A855F7',
     bg: 'bg-[#1D0629] border-purple-500/40 text-purple-300',
-    rotation: 'rotate-2',
+    rotation: 2,
     icon: HeartHandshake,
   },
 ];
@@ -110,12 +110,22 @@ export default function SocialProofSection() {
   return (
     <div className="mx-auto max-w-6xl px-6">
       
-      {/* SECTION 1: Solid Dark Pin-Board Sticky Notes */}
+      {/* SECTION 1: Staggered Entrance Push-Pin Sticky Notes */}
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 mb-20">
-        {statsNotes.map((note) => (
-          <div
+        {statsNotes.map((note, index) => (
+          <motion.div
             key={note.id}
-            className={`relative p-6 rounded-2xl border shadow-2xl transition-all duration-300 hover:scale-105 hover:z-20 ${note.bg} ${note.rotation}`}
+            initial={{ opacity: 0, y: 30, rotate: 0 }}
+            whileInView={{ opacity: 1, y: 0, rotate: note.rotation }}
+            viewport={{ once: true, margin: '-50px' }}
+            transition={{
+              type: 'spring',
+              stiffness: 300,
+              damping: 22,
+              delay: index * 0.08,
+            }}
+            whileHover={{ scale: 1.05, rotate: 0, zIndex: 20 }}
+            className={`relative p-6 rounded-2xl border shadow-2xl transition-shadow duration-300 ${note.bg}`}
           >
             {/* Push Pin */}
             <div className="absolute -top-3 left-1/2 -translate-x-1/2 text-white/70 drop-shadow-md">
@@ -137,7 +147,7 @@ export default function SocialProofSection() {
               <CheckCircle2 size={12} />
               {note.subtext}
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
 
