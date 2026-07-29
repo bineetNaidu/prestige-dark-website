@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #000000;
+  --foreground: #ffffff;
 }
 
 @theme inline {
@@ -12,15 +12,23 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* GPU Hardware-Acceleration for Glass Backdrop Filters */
+.backdrop-blur-3xl {
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Content Visibility Optimization for Off-Screen Render Performance */
+#social-proof, #install, #faq {
+  content-visibility: auto;
+  contain-intrinsic-size: 1000px;
 }
