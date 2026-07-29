@@ -1,8 +1,6 @@
-import AccentPicker from '@/components/AccentPicker';
 import FeatureSection from '@/components/FeatureSection';
 import Footer from '@/components/Footer';
 import Hero from '@/components/Hero';
-import IconShowcase from '@/components/IconShowcase';
 import InstallSection from '@/components/InstallSection';
 import Reveal from '@/components/Reveal';
 import SectionHeader from '@/components/SectionHeader';
@@ -29,32 +27,6 @@ export default function Home() {
         </Reveal>
         <Reveal delay={0.1}>
           <FeatureSection />
-        </Reveal>
-      </section>
-
-      <section className="px-0 pb-24">
-        <Reveal>
-          <SectionHeader
-            eyebrow="Status Bar"
-            title="One click, any accent."
-            description="A QuickPick tool that recolors your active tab, line indicator, and status bar without leaving the keyboard."
-          />
-        </Reveal>
-        <Reveal delay={0.1}>
-          <AccentPicker />
-        </Reveal>
-      </section>
-
-      <section className="px-0 pb-24">
-        <Reveal>
-          <SectionHeader
-            eyebrow="Icons"
-            title="Every icon, matched."
-            description="File icons tuned to each palette, and a UI icon set that switches between outline and solid."
-          />
-        </Reveal>
-        <Reveal delay={0.1}>
-          <IconShowcase />
         </Reveal>
       </section>
 
